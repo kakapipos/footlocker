@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>System Locked - Foot Locker</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body, html {
+      width: 100%;
+      height: 100%;
+      background-color: #030000;
+      font-family: 'Courier New', Courier, monospace;
+      color: #ff003c;
+      overflow: hidden;
+      user-select: none;
+    }
+    
+    /* CRT Scanline overlay effect */
+    body::before {
+      content: " ";
+      display: block;
+      position: fixed;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+      z-index: 999;
+      background-size: 100% 3px, 6px 100%;
+      pointer-events: none;
+    }
+
+    .setup-screen {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      background: radial-gradient(circle, #1a0003 0%, #030000 100%);
+      transition: opacity 0.5s ease;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px #ff003c;
+      letter-spacing: 4px;
+      animation: flicker 1.5s infinite;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 30px;
+      color: #888;
+    }
+
+    .action-btn {
+      background: #ff003c;
+      color: #000;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 0, 60, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: #fff;
+      color: #ff003c;
+      box-shadow: 0 0 30px #fff;
+    }
+
+    /* Hostile Kiosk Viewport */
+    .kiosk-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      z-index: 50;
+    }
+
+    .target-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.1) brightness(0.9);
+    }
+
+    /* Glitch Overlays */
+    .overlay-hud {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      pointer-events: none;
+      color: #ff003c;
+      font-size: 1.2rem;
+      text-shadow: 0 0 5px #ff003c;
+    }
+
+    .punish-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 0, 60, 0.15);
+      z-index: 99;
+      display: none;
+      pointer-events: none;
+      animation: flash 0.1s infinite;
+    }
+
+    .terminal-logs {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      width: 400px;
+      height: 150px;
+      overflow: hidden;
+      font-size: 0.8rem;
+      color: #ff003c;
+      pointer-events: none;
+      text-shadow: 0 0 3px #ff003c;
+    }
+
+    .terminal-line {
+      margin-bottom: 4px;
+      opacity: 0.9;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 0.97; }
+      5% { opacity: 0.85; }
+      10% { opacity: 0.99; }
+      15% { opacity: 0.3; }
+      16% { opacity: 0.95; }
+      55% { opacity: 0.95; }
+      56% { opacity: 0.5; }
+      57% { opacity: 0.99; }
+    }
+
+    @keyframes flash {
+      0%, 100% { background: rgba(255, 0, 60, 0.25); }
+      50% { background: rgba(0, 0, 0, 0.8); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Startup Screen -->
+  <div class="setup-screen" id="setupScreen">
+    <h1>TERMINAL ONLINE</h1>
+    <p>ESTABLISHING SYSTEM CONNECTION TO FOOTLOCKER</p>
+    <button class="action-btn" id="initBtn">INITIALIZE DOMINANCE</button>
+  </div>
+
+  <!-- Locked Kiosk Screen -->
+  <div class="kiosk-container" id="kioskContainer">
+    <img src="feet1.png" class="target-image" alt="Display Asset">
+    
+    <div class="overlay-hud">
+      <div>[STATUS: LOCKED IN]</div>
+      <div>[AUTHORIZATION: MISTRESS]</div>
+    </div>
+
+    <div class="terminal-logs" id="logBox">
+      <!-- Generated via JS -->
+    </div>
+  </div>
+
+  <!-- Flashing Punishment Screen -->
+  <div class="punish-overlay" id="punishOverlay"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
